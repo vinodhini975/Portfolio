@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J. Vinodhini - Product Engineer & AI Student</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background-color: #0a0e0a;
+            overflow-x: hidden;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #00C8FF;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .particle:nth-child(1) { left: 5%; animation-duration: 15s; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 15%; animation-duration: 18s; animation-delay: 2s; width: 3px; height: 3px; }
+        .particle:nth-child(3) { left: 25%; animation-duration: 20s; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 35%; animation-duration: 16s; animation-delay: 1s; width: 5px; height: 5px; }
+        .particle:nth-child(5) { left: 45%; animation-duration: 22s; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 55%; animation-duration: 17s; animation-delay: 5s; width: 3px; height: 3px; }
+        .particle:nth-child(7) { left: 65%; animation-duration: 19s; animation-delay: 2s; }
+        .particle:nth-child(8) { left: 75%; animation-duration: 21s; animation-delay: 4s; width: 4px; height: 4px; }
+        .particle:nth-child(9) { left: 85%; animation-duration: 16s; animation-delay: 1s; }
+        .particle:nth-child(10) { left: 95%; animation-duration: 23s; animation-delay: 3s; width: 3px; height: 3px; }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #00C8FF;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #00C8FF;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #e0e0e0;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #b0b0b0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        header {
+            background-color: rgba(10, 14, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00C8FF;
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #b0b0b0;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #00C8FF;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #00C8FF;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, rgba(10, 14, 10, 0.9) 0%, rgba(6, 20, 6, 0.9) 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            margin-bottom: 1rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(16, 185, 129, 0.8), 0 0 30px rgba(16, 185, 129, 0.4);
+            }
+        }
+
+        .hero-title {
+            font-size: 1.5rem;
+            color: #34d399;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: #9ca3af;
+            margin-bottom: 2rem;
+        }
+
+        .about {
+            background-color: rgba(10, 14, 10, 0.5);
+        }
+
+        .about-content {
+            max-width: 800px;
+        }
+
+        .about p {
+            font-size: 1.0625rem;
+            line-height: 1.8;
+            margin-bottom: 1.25rem;
+        }
+
+        .skills {
+            background-color: rgba(6, 20, 6, 0.3);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .skill-category {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(6, 20, 6, 0.3) 100%);
+            padding: 1.75rem;
+            border-radius: 12px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: rgba(16, 185, 129, 0.5);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.1);
+        }
+
+        .skill-category h3 {
+            color: #00C8FF;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .projects {
+            background-color: rgba(10, 14, 10, 0.5);
+        }
+
+        .projects-grid {
+            display: flex;
+            overflow-x: auto;
+            gap: 2rem;
+            margin-top: 2.5rem;
+            padding-bottom: 1rem;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .projects-grid::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .projects-grid::-webkit-scrollbar-track {
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 4px;
+        }
+
+        .projects-grid::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.3);
+            border-radius: 4px;
+        }
+
+        .projects-grid::-webkit-scrollbar-thumb:hover {
+            background: rgba(16, 185, 129, 0.5);
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(0, 0, 0, 0.5) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            min-width: 350px;
+            max-width: 350px;
+            scroll-snap-align: start;
+            flex-shrink: 0;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.15);
+            border-color: rgba(16, 185, 129, 0.5);
+        }
+
+        .project-card h3 {
+            color: #00C8FF;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-section {
+            margin-bottom: 1rem;
+        }
+
+        .project-section-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #34d399;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.4rem;
+        }
+
+        .project-section p {
+            font-size: 0.9375rem;
+            color: #b0b0b0;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.5rem;
+        }
+
+        .tech-badge {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
+            padding: 0.3rem 0.7rem;
+            border-radius: 4px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .education {
+            background-color: rgba(6, 20, 6, 0.3);
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin-top: 2rem;
+        }
+
+        .timeline-item {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(0, 0, 0, 0.3) 100%);
+            padding: 1.75rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-left: 4px solid #00C8FF;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.1);
+        }
+
+        .timeline-item h3 {
+            color: #00C8FF;
+        }
+
+        .timeline-item p {
+            color: #9ca3af;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item ul {
+            margin-left: 1.25rem;
+            color: #b0b0b0;
+        }
+
+        .timeline-item li {
+            margin-bottom: 0.4rem;
+        }
+
+        .contact {
+            background-color: rgba(10, 14, 10, 0.5);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+            max-width: 800px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(0, 0, 0, 0.3) 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(16, 185, 129, 0.5);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.1);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #00C8FF 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a0e0a;
+            font-size: 1.25rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .contact-info h3 {
+            font-size: 0.9375rem;
+            color: #9ca3af;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-info a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: #00C8FF;
+        }
+
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            border-top: 1px solid rgba(16, 185, 129, 0.1);
+            color: #9ca3af;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: #9ca3af;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.75rem; }
+            section { padding: 3rem 0; }
+            .nav-links { gap: 1rem; }
+            .hero { padding: 4rem 0; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .project-card {
+                min-width: 300px;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .hero-title { font-size: 1.25rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .container { padding: 0 1.25rem; }
+            nav { padding: 1rem 1.25rem; flex-direction: column; gap: 1rem; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="content">
+        <header>
+            <nav>
+                <div class="logo">J. Vinodhini</div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#education">Experience</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>J. Vinodhini</h1>
+                    <div class="hero-title">AI Product Developer, Android App Developer</div>
+                    <div class="hero-subtitle">ML Researcher, Problem Solver</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2>About Me</h2>
+                <div class="about-content">
+                    <p>I'm a third-year engineering student who builds real-world AI and software solutions with a product-driven mindset. My approach combines technical depth with practical execution, focusing on creating applications that solve genuine problems.</p>
+                    <p>With expertise spanning mobile development with Flutter, full-stack web technologies, and AI/ML implementations, I thrive at the intersection of artificial intelligence and software engineering. I'm particularly passionate about reinforcement learning, computer vision, and building intelligent systems that make a tangible impact.</p>
+                    <p>Beyond coding, I'm drawn to entrepreneurship and the challenge of transforming complex technical concepts into accessible solutions. I enjoy breaking down intricate ideas and explaining them in beginner-friendly ways, believing that the best engineers can both build and communicate effectively.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="skills">
+            <div class="container">
+                <h2>Skills & Technologies</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Mobile Development</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Flutter</span>
+                            <span class="skill-tag">Dart</span>
+                            <span class="skill-tag">Android Studio</span>
+                            <span class="skill-tag">Java</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Web Development</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Vue.js</span>
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Backend & Database</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">MongoDB Atlas</span>
+                            <span class="skill-tag">Firebase</span>
+                            <span class="skill-tag">Firestore</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>AI & Machine Learning</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">Computer Vision</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Tools & Platforms</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">GitHub</span>
+                            <span class="skill-tag">VS Code</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="projects">
+            <div class="container">
+                <h2>Featured Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h3>Waste Collection Tracking App</h3>
+                        <div class="project-section">
+                            <div class="project-section-title">Problem</div>
+                            <p>Inefficient waste collection monitoring and lack of real-time tracking for collection vehicles.</p>
+                        </div>
+                        <div class="project-section">
+                            <div class="project-section-title">Solution</div>
+                            <p>Developed a Flutter-based tracking system with GPS integration, geofencing capabilities, and real-time push notifications for collection status updates.</p>
+                        </div>
+                        <div class="project-section">
+                            <div class="project-section-title">Tech Stack</div>
+                            <div class="tech-stack">
+                                <span class="tech-badge">Flutter</span>
+                                <span class="tech-badge">GPS</span>
+                                <span class="tech-badge">Geofencing</span>
+                                <span class="tech-badge">Push Notifications</span>
+                            </div>
+                        </div>
+                        <div class="project-section">
+                            <div class="project-section-title">Role</div>
+                            <p>Full-stack developer - designed architecture, implemented tracking features, and integrated notification system.</p>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Recipe Storage App</h3>
+                        <div class="project-section">
+                            <div class="project-section-title">Problem</div>
+                            <p>Users struggle to organize and access recipes efficiently while cooking.</p>
+                        </div>
+                        <div class="project-section">
+                            <div class="project-section-title">Solution</div>
+                            <p>Built an Android app with Java that integrates public recipe APIs and features an intuitive UI for saving, searching, and managing recipes.</p>
+                        </div>
+                        <div class="project-section">
+                            <div class="project-section-title">Tech Stack</div>
+                            <div class="tech-stack">
+                                <span class="tech-badge">Java</span>
+                                <span class="tech-badge">Android</span>
+                                <span class="tech-badge">REST API</span>
+                            </div>
+                        </div>
+                        <div class="project-section">
+                            <div class="project-section-title">Role</div>
+                            <p>Android developer - implemented API integration, designed UI/UX, and built local storage system.</p>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Iris Flower Classifier</h3>
+                        <div class="project-section">
+                            <div class="project-section-title">Problem</div>
+                            <p>Need for an accessible, interactive tool to demonstrate machine learning classification for educational purposes.</p>
+                        </div>
+                        <div class="project-section">
+                            <div class="project-section-title">Solution</div>
+                            <p>Created an interactive Streamlit web application that classifies iris flower species based on sepal and petal measurements using machine learning algorithms with real-time predictions and visualizations.</p>
+                        </div>
+                        <div class="project-section">
+                            <div class="project-section-title">Tech Stack</div>
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">Streamlit</span>
+                                <span class="tech-badge">Scikit-learn</span>
+                                <span class="tech-badge">Pandas</span>
+                            </div>
+                        </div>
+                        <div class="project-section">
+                            <div class="project-section-title">Role</div>
+                            <p>ML developer - trained classification models, built interactive UI, and deployed web application with data visualization features.</p>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Car Paint Combination Predictor</h3>
+                        <div class="project-section">
+                            <div class="project-section-title">Problem</div>
+                            <p>Difficulty in predicting optimal paint formula combinations for achieving desired automotive colors.</p>
+                        </div>
+                        <div class="project-section">
+                            <div class="project-section-title">Solution</div>
+                            <p>Developed a machine learning model that predicts complementary car paint formulas based on color theory and historical paint mixing data.</p>
+                        </div>
+                        <div class="project-section">
+                            <div class="project-section-title">Tech Stack</div>
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">Machine Learning</span>
+                                <span class="tech-badge">Color Theory</span>
+                            </div>
+                        </div>
+                        <div class="project-section">
+                            <div class="project-section-title">Role</div>
+                            <p>ML engineer - collected training data, developed prediction model, and validated formula accuracy.</p>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Tesla-Style Camera Image Merging</h3>
+                        <div class="project-section">
+                            <div class="project-section-title">Problem</div>
+                            <p>Creating a seamless 360-degree surround view from multiple camera feeds for vehicle awareness systems.</p>
+                        </div>
+                        <div class="project-section">
+                            <div class="project-section-title">Solution</div>
+                            <p>Implemented computer vision algorithms for real-time image stitching and merging to create a unified surround view similar to Tesla's camera system.</p>
+                        </div>
+                        <div class="project-section">
+                            <div class="project-section-title">Tech Stack</div>
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">Computer Vision</span>
+                                <span class="tech-badge">Image Processing</span>
+                            </div>
+                        </div>
+                        <div class="project-section">
+                            <div class="project-section-title">Role</div>
+                            <p>Computer vision engineer - developed image merging pipeline, optimized stitching algorithms, and ensured real-time performance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="education">
+            <div class="container">
+                <h2>Education & Experience</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>Engineering Student</h3>
+                        <p>Currently in 3rd Year | Focus on Computer Science & AI/ML</p>
+                        <ul>
+                            <li>Specializing in artificial intelligence, machine learning, and software engineering</li>
+                            <li>Building practical projects that bridge academic knowledge with real-world applications</li>
+                            <li>Strong foundation in algorithms, data structures, and system design</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3>Hackathon Participant</h3>
+                        <p>Multiple Events | Team Collaboration & Rapid Prototyping</p>
+                        <ul>
+                            <li>Participated in competitive hackathons, developing working prototypes under time constraints</li>
+                            <li>Collaborated with cross-functional teams to deliver end-to-end solutions</li>
+                            <li>Gained experience in rapid problem-solving and agile development methodologies</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3>Full-Stack & AI Development</h3>
+                        <p>Personal Projects & Freelance | Continuous Learning</p>
+                        <ul>
+                            <li>Developed multiple full-stack applications using modern frameworks and technologies</li>
+                            <li>Implemented AI/ML models for computer vision, predictive analytics, and reinforcement learning</li>
+                            <li>Built end-to-end solutions from concept to deployment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">✉</div>
+                        <div class="contact-info">
+                            <h3>Email</h3>
+                            <a href="jvinodhini006@gmail.com">jvinodhini006@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">☎</div>
+                        <div class="contact-info">
+                            <h3>Phone</h3>
+                            <a href="tel:+917338036129">7338036129</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">⚡</div>
+                        <div class="contact-info">
+                            <h3>GitHub</h3>
+                            <a href="https://github.com/vinodhini975/vinodhini975.github.io" target="_blank">github.com/vinodhini975</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">in</div>
+                        <div class="contact-info">
+                            <h3>LinkedIn</h3>
+                            <a href="http://www.linkedin.com/in/j-vinodhini-51b083290" target="_blank">linkedin.com/in/j-vinodhini</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2024 J. Vinodhini. Built with passion for clean code and great design.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
